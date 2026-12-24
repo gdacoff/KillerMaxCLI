@@ -1,0 +1,32 @@
+# Dependencies and generated builds
+node_modules/
+desktop/node_modules/
+desktop/dist/
+dist/
+build/
+release/
+coverage/
+*.tgz
+*.tar.gz
+*.exe
+
+# Private workspace and provider state
+.killermax/
+.agents/
+.env
+.env.*
+!.env.example
+*.log
+
+# Editor and recovery artifacts
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+AUDIT_REPORT.md
+RELEASE_CHECKLIST.md
+desktop/ARGON_DESIGN_PROMPT.md
+src/patcher/
+pnpm-lock.yaml

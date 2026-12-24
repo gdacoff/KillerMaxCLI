@@ -1,0 +1,79 @@
+{
+  "name": "killermax-cli",
+  "version": "0.1.0",
+  "description": "KillerMax CLI - dual-agent terminal orchestrator (Lead Architect + Autonomous Coder).",
+  "type": "module",
+  "bin": {
+    "kil": "src/cli/index.js",
+    "killermax": "src/cli/index.js",
+    "kil-desktop": "scripts/desktop-cli.js",
+    "killermax-desktop": "scripts/desktop-cli.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./config": "./src/config.js",
+    "./adapters": "./src/adapters/registry.js"
+  },
+  "files": [
+    "src/**/*.js",
+    "!src/patcher/**",
+    "scripts/desktop-cli.js",
+    "scripts/desktop.js",
+    "scripts/start-backend.mjs",
+    "desktop/dist",
+    "scripts/desktop-launcher.js",
+    "scripts/desktop-host.js",
+    "scripts/desktop-runtime.js",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/cli/index.js",
+    "status": "node src/cli/index.js --status",
+    "models": "node src/cli/index.js --models",
+    "test": "node --test",
+    "desktop": "node scripts/desktop-launcher.js",
+    "build": "npm --prefix desktop run build",
+    "smoke": "npm run build && node smoke.mjs",
+    "test:studio": "node studio-smoke.mjs",
+    "test:release": "npm run build && npm test && node smoke.mjs && npm run test:studio && npm run test:clarity && npm run test:sync && npm run test:usage && npm run test:setup && npm run test:reconnect",
+    "test:clarity": "node clarity-smoke.mjs",
+    "test:sync": "node sync-smoke.mjs",
+    "test:usage": "node usage-smoke.mjs",
+    "test:setup": "node setup-smoke.mjs",
+    "test:reconnect": "node reconnect-smoke.mjs",
+    "test:interaction": "node interaction-audit.mjs",
+    "test:studio-ux": "node studio-ux-smoke.mjs",
+    "test:studio-engine": "node studio-engine-smoke.mjs"
+  },
+  "keywords": [
+    "cli",
+    "agent",
+    "dual-agent",
+    "orchestrator",
+    "agy",
+    "opencode"
+  ],
+  "author": "gdacoff (KillerZero_11)",
+  "license": "MIT",
+  "dependencies": {
+    "camoufox": "^0.5.9",
+    "cross-spawn": "^8.0.0",
+    "js-tiktoken": "1.0.21",
+    "playwright-core": "^1.62.1",
+    "turndown": "^7.2.5",
+    "yaml": "^2.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gdacoff/KillerMaxCLI.git"
+  },
+  "homepage": "https://github.com/gdacoff/KillerMaxCLI",
+  "bugs": {
+    "url": "https://github.com/gdacoff/KillerMaxCLI/issues"
+  }
+}

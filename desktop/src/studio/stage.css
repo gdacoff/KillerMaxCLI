@@ -1,0 +1,46 @@
+.ks-stage {width:100%;aspect-ratio:1;position:relative;isolation:isolate;user-select:none;touch-action:none}
+.ks-object {position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.ks-inner,.ks-art,.ks-solid,.ks-halo,.ks-fallback {position:absolute;inset:0;pointer-events:none}
+.ks-art {display:grid;place-items:center}
+.ks-art>img,.ks-art>svg,.ks-solid canvas,.ks-fallback svg {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ks-sheet {overflow:hidden;position:relative}
+.ks-sheet img {position:absolute;top:0;left:0;max-width:none;max-height:none;object-fit:fill;display:block}
+.ks-editable .ks-object {pointer-events:auto;cursor:grab;touch-action:none}
+.ks-editable .ks-object:active {cursor:grabbing}
+.ks-editable .ks-object.ks-locked {pointer-events:none}
+.ks-editable .ks-selected {outline:1px dashed #ffe1d680;z-index:auto}
+.ks-editable .ks-selected::before,.ks-editable .ks-selected::after,.ks-handle {content:'';position:absolute;width:8px;height:8px;border:1px solid #fff9ed;background:#782b3c;top:-4px;left:-4px;border-radius:2px}
+.ks-editable .ks-selected::after {left:auto;right:-4px}
+.ks-editable .ks-handle {left:auto;top:auto;bottom:-6px;right:-6px;width:12px;height:12px;cursor:nwse-resize}
+.ks-grid::before {content:'';position:absolute;inset:0;background-size:10% 10%;background-image:linear-gradient(to right,#ffe2c81c 1px,transparent 1px),linear-gradient(to bottom,#ffe2c81c 1px,transparent 1px);border:1px solid #ffe2c824;pointer-events:none}
+.ks-live {position:absolute;display:grid;place-items:center;pointer-events:none;isolation:isolate}
+.ks-live::before {content:'';position:absolute;inset:-12%;background:radial-gradient(closest-side,var(--stage-bg),transparent)}
+.km-intro .ks-live.km-scene {width:min(42%,330px);height:auto;aspect-ratio:1;right:-1%;mask-image:none}
+.ks-live.ks-wall {z-index:0;top:50%;left:50%;width:min(105%,114vh);transform:translate(-50%,-50%)}
+.ks-live.ks-corner {z-index:4;right:10px;bottom:140px;width:min(17vw,185px)}
+@keyframes ks-float {50%{transform:translateY(-6%)}}
+@keyframes ks-spin {to{transform:rotate(360deg)}}
+@keyframes ks-pulse {50%{transform:scale(.88)}}
+@media(max-width:680px){.km-intro .ks-live.km-scene {width:33%;right:0}.ks-live.ks-corner{width:90px}}
+
+
+/* Selection is paint-aware: transparent decorative layer rectangles do not
+   intercept another visible object. Active handles are real pointer targets. */
+.ks-editable .ks-object{pointer-events:none;cursor:default}
+.ks-editable .ks-object.ks-locked,.ks-editable .ks-object.ks-locked *{pointer-events:none!important}
+.ks-editable .ks-object:not(.ks-locked) .ks-art svg *{pointer-events:visiblePainted;cursor:grab}
+.ks-editable .ks-object:not(.ks-locked) .ks-art>img,.ks-editable .ks-object:not(.ks-locked) .ks-sheet,.ks-editable .ks-object:not(.ks-locked) .ks-solid canvas{pointer-events:auto;cursor:grab}
+.ks-editable .ks-object[data-stretched="true"] .ks-art>img,.ks-editable .ks-object[data-stretched="true"] .ks-solid canvas,.ks-live .ks-object[data-stretched="true"] .ks-art>img,.ks-live .ks-object[data-stretched="true"] .ks-solid canvas{object-fit:fill}
+.ks-editable .ks-selected{outline:1px dashed #ffc4b8aa}
+.ks-editable .ks-primary.ks-selected{outline:1.5px solid #ffa58e;box-shadow:0 0 0 1px #21121e88}
+.ks-editable .ks-selected::before,.ks-editable .ks-selected::after{content:none}
+.ks-editable .ks-handle{pointer-events:auto;position:absolute;width:13px;height:13px;background:#ffa58e;border:2px solid #391923;border-radius:3px;z-index:4;cursor:nwse-resize}
+.ks-editable .ks-handle.ks-nw{top:-7px;left:-7px;right:auto;bottom:auto}
+.ks-editable .ks-handle.ks-ne{top:-7px;right:-7px;left:auto;bottom:auto;cursor:nesw-resize}
+.ks-editable .ks-handle.ks-sw{bottom:-7px;left:-7px;right:auto;top:auto;cursor:nesw-resize}
+.ks-editable .ks-handle.ks-se{bottom:-7px;right:-7px;left:auto;top:auto}
+.ks-rotate-handle{pointer-events:auto;position:absolute;top:-29px;left:calc(50% - 7px);width:14px;height:14px;border:2px solid #351822;background:#ffa58e;border-radius:50%;cursor:crosshair;z-index:5}
+.ks-rotate-handle:after{content:'';position:absolute;left:5px;top:12px;width:1px;height:15px;background:#ffa58e;pointer-events:none}
+.ks-layer-tag{position:absolute;bottom:100%;left:0;margin-bottom:5px;padding:3px 6px;border-radius:4px;background:#ffa58e;color:#321b23;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10px/1.3 'Onest Variable',sans-serif;pointer-events:none}
+.ks-stage.ks-mode-move{cursor:move}.ks-stage.ks-mode-scale{cursor:nwse-resize}.ks-stage.ks-mode-rotate{cursor:crosshair}.ks-stage.ks-mode-pan,.ks-stage.ks-mode-pan *{cursor:grab!important}
+.ks-empty-canvas{position:absolute;inset:0;display:grid;place-items:center;color:#e3bac5;text-align:center;font:550 14px/1.4 'Onest Variable',sans-serif;pointer-events:none}

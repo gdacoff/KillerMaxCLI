@@ -1,0 +1,31 @@
+
+.kmq-dashboard{display:flex;flex-direction:column;gap:14px;color:var(--bone);font-size:.85rem}
+.kmq-overview{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid rgba(255,77,105,.24);border-radius:14px;background:linear-gradient(125deg,rgba(168,14,55,.16),rgba(22,9,16,.68))}
+.kmq-overview h3,.kmq-section-heading h3{margin:4px 0;font:700 1.03rem/1.3 var(--display)}
+.kmq-kicker{font:600 .68rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ff879b}
+.kmq-overview span:last-child,.kmq-muted,.kmq-card p,.kmq-section-heading p,.kmq-card small{color:var(--smoke)}
+.kmq-email{max-width:48%;overflow-wrap:anywhere;white-space:normal!important;text-align:right;font-size:.73rem}
+.kmq-section-heading{display:flex;align-items:flex-start;gap:9px;margin:6px 0 0}.kmq-section-heading>svg{flex:none;color:#f78b9d;margin-top:3px}
+.kmq-section-heading p,.kmq-card p{margin:4px 0;font-size:.79rem;line-height:1.55}
+.kmq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.kmq-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);min-width:0}
+.kmq-card h4{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:.91rem;margin:0 0 10px;font-weight:700}
+.kmq-label{display:inline-flex;align-items:center;font-size:.65rem;line-height:1.4;padding:3px 7px;border-radius:20px;border:1px solid var(--line);color:var(--smoke)}
+.kmq-quota+.kmq-quota{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.kmq-quota-top,.kmq-quota-meta,.kmq-metric{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.kmq-quota-top>span{font-size:.78rem;font-weight:600}.kmq-quota-top strong{font:700 1.45rem/1.05 var(--mono);letter-spacing:-.05em;white-space:nowrap}
+.kmq-quota-track{height:8px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;margin:9px 0 5px}
+.kmq-quota-track>div{height:100%;border-radius:20px;transition:width .25s ease}
+.kmq-quota-meta{font-size:.68rem;color:var(--smoke);flex-wrap:wrap}.kmq-reset{display:flex;align-items:flex-start;gap:6px;min-height:31px;color:var(--smoke);font-size:.7rem;line-height:1.35;margin-top:8px}.kmq-reset svg{flex:none;margin-top:2px}.kmq-reset small{display:block;color:var(--smoke);margin-top:2px}.kmq-reset b{color:var(--bone);font-weight:600}
+.kmq-good{color:#55d59c!important}.kmq-warn{color:#f0b857!important}.kmq-critical{color:#ff7189!important}
+.kmq-balance{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}.kmq-balance>span{font-size:.77rem;color:var(--smoke)}.kmq-balance>strong{font:700 1.6rem/1.2 var(--mono);overflow-wrap:anywhere}
+.kmq-metric{padding:4px 0;font-size:.75rem;line-height:1.35}.kmq-metric span{color:var(--smoke)}.kmq-metric strong{font:600 .75rem/1.35 var(--mono);text-align:right;overflow-wrap:anywhere}
+.kmq-key{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.kmq-key h5{margin:0 0 4px;font-size:.78rem;line-height:1.4}.kmq-key h5 span{display:block;font:400 .66rem/1.5 var(--mono);color:var(--smoke);overflow-wrap:anywhere}
+.kmq-stats>div{min-width:0}.kmq-stats>div+div{border-left:1px solid var(--line);padding-left:12px}.kmq-adapters>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media(max-width:620px){.kmq-grid{grid-template-columns:1fr}.kmq-stats>div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.kmq-overview{padding:12px}.kmq-overview h3{font-size:.95rem}}
+
+.kmq-overview{align-items:center;flex-wrap:wrap}.kmq-quick{display:grid;grid-template-columns:repeat(2,minmax(96px,1fr));gap:7px;flex:1;min-width:220px}
+.kmq-quick>div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kmq-quick span{font-size:.67rem;color:var(--smoke)}.kmq-quick strong{font:700 .88rem/1.35 var(--mono);overflow-wrap:anywhere}
+.kmq-email{max-width:100%;margin-left:auto}
+@media(max-width:620px){.kmq-quick{flex-basis:100%}.kmq-overview{gap:9px}.kmq-email{margin-left:0}}

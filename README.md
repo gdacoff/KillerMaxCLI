@@ -9,6 +9,8 @@
   <br><br>
   <img src="https://img.shields.io/badge/Version-0.1.0-b40e2e?style=for-the-badge" alt="Version 0.1.0" />
   <img src="https://img.shields.io/badge/Status-Public_Beta-e3a52b?style=for-the-badge" alt="Public Beta" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Source_Code-Open_Source-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Open Source" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
 
   <br><br>
@@ -203,13 +205,54 @@ The standalone edition installs `kil.exe` and adds its own user PATH entry. The 
 
 Node.js orchestration and adapters, React + Vite Desktop UI, and Three.js/WebGL scene rendering. The beta has passed 194 core tests and installed-app offline browser checks covering setup, synchronization, scene editing and save/reopen. The local offline doctor uses test processes, not real provider inference.
 
+## 🛠️ Build from Source
+
+The project is open source. Contributions, bug reports and improvements are welcome.
+
+### Prerequisites
+
+- Node.js 24+ and npm
+- Git
+- Microsoft Edge on Windows for Desktop and browser tests
+
+```powershell
+git clone https://github.com/gdacoff/KillerMaxCLI.git
+cd KillerMaxCLI
+npm ci --ignore-scripts
+npm --prefix desktop ci --ignore-scripts
+npm run build
+npm run start
+```
+
+To open the Desktop interface from the source checkout:
+
+```powershell
+npm run desktop
+```
+
+### Testing
+
+```powershell
+npm test
+npm run test:release
+npm run test:studio-ux
+npm run test:studio-engine
+```
+
+The automated suite uses isolated workspaces and simulated providers. No model subscription is required for these offline tests.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and localization guidance, and [installer/README.md](installer/README.md) for producing distributable Desktop Setup and the command-line runtime.
 ## 🔒 Security & Project Status
 
 MAX is a local development tool, not a sandbox. The connected agents may modify files and execute commands in the selected workspace. Use it with projects and providers you trust, checkpoint important work, and keep independent backups. Project JavaScript plugins are disabled by default unless explicitly opted in.
 
 The current version is a **Windows x64 public beta**. Provider-specific usage and pricing may be unavailable or estimated, so an estimated budget is not a guarantee of billed cost.
 
-Download the Desktop installer or the CLI runtime and their respective SHA-256 files from the [release page](https://github.com/gdacoff/KillerMaxCLI/releases/tag/v0.1.0-beta.2). This repository provides documentation and the application release; the development source tree is not published here. Third-party components retain their original licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md) and the bundled license files.
+Download the Desktop installer or the CLI runtime and their respective SHA-256 files from the [release page](https://github.com/gdacoff/KillerMaxCLI/releases/tag/v0.1.0-beta.2). The original KillerMaxCLI source is released under the [MIT License](LICENSE). Third-party components retain their original licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md) and the bundled license files.
+
+## 📄 License
+
+KillerMaxCLI is open source under the [MIT License](LICENSE). Third-party libraries and assets retain their respective licenses.
 
 ## 💬 Contact
 
