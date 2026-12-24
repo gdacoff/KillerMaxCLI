@@ -31,8 +31,6 @@
 
 [All releases and checksums](https://github.com/gdacoff/KillerMaxCLI/releases/tag/v0.1.0-beta.1) · Windows 10/11 x64 · 0.1.0 Public Beta
 
-> **Русский:** если тебе нужна только консоль, скачай **KIL Terminal Only**. Если нужны и окно MAX, и консоль, скачай **MAX Desktop + CLI**.
-
 Installers are currently unsigned. Verify the SHA-256 files published with the release (`SHA256SUMS-CLI.txt` for the standalone CLI and `SHA256SUMS.txt` for the full installer). No npm package is published yet.
 
 ---
