@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
 
   <br><br>
-  <a href="https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.1/KillerMaxCLI-0.1.0-beta.1-cli-win-x64-Setup.exe"><img src="https://img.shields.io/badge/Download-KIL_Terminal_Only-d41843?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Download standalone kil" /></a>
-  <a href="https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.1/KillerMaxCLI-0.1.0-beta.1-win-x64-Setup.exe"><img src="https://img.shields.io/badge/Download-Desktop_%2B_CLI-701b37?style=for-the-badge&logo=windows&logoColor=white" alt="Download Desktop and CLI" /></a>
+  <a href="#-download"><img src="https://img.shields.io/badge/Install-KIL_in_PowerShell-d41843?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Install KIL in PowerShell" /></a>
+  <a href="https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.2/KillerMaxCLI-0.1.0-beta.2-win-x64-Setup.exe"><img src="https://img.shields.io/badge/Download-Desktop_%2B_CLI-701b37?style=for-the-badge&logo=windows&logoColor=white" alt="Download Desktop and CLI" /></a>
 
   <p><a href="#-features">Features</a> · <a href="#-interface-gallery">Gallery</a> · <a href="#-getting-started">Getting started</a> · <a href="#-terminal-commands">Commands</a></p>
 </div>
@@ -22,16 +22,30 @@
 
 ## 📥 Download
 
-**Choose your edition. Both installers bundle Node.js 24 and require no npm installation.**
+### KIL — command-line only
 
-| Edition | Download | Includes |
-| --- | --- | --- |
-| **KIL Terminal Only** | [Download CLI Setup.exe](https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.1/KillerMaxCLI-0.1.0-beta.1-cli-win-x64-Setup.exe) | Standalone `kil` in PowerShell/CMD, optional user PATH integration. No Desktop. |
-| **MAX Desktop + CLI** | [Download Full Setup.exe](https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.1/KillerMaxCLI-0.1.0-beta.1-win-x64-Setup.exe) | Graphical Desktop, integrated 2D/3D Studio, terminal launcher. |
+Open PowerShell and run this one command. No Setup.exe, Desktop, administrator access, or separate Node.js installation required:
 
-[All releases and checksums](https://github.com/gdacoff/KillerMaxCLI/releases/tag/v0.1.0-beta.1) · Windows 10/11 x64 · 0.1.0 Public Beta
+```powershell
+irm https://raw.githubusercontent.com/gdacoff/KillerMaxCLI/main/install.ps1 | iex
+```
 
-Installers are currently unsigned. Verify the SHA-256 files published with the release (`SHA256SUMS-CLI.txt` for the standalone CLI and `SHA256SUMS.txt` for the full installer). No npm package is published yet.
+After installation:
+
+```powershell
+kil --version
+kil
+```
+
+The [installer script](install.ps1) is readable here. It retrieves the pinned Windows x64 runtime from GitHub Releases and verifies its SHA-256 before extraction. It adds only its own installation folder to your user PATH. Review the script before executing it.
+
+### MAX Desktop — graphical edition
+
+**[Download Desktop Setup.exe](https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.2/KillerMaxCLI-0.1.0-beta.2-win-x64-Setup.exe)** — includes the graphical application, 2D/3D Scene Studio and terminal launcher.
+
+The Windows Setup.exe is for the Desktop edition only. The console-only edition installs through PowerShell.
+
+[Desktop release and checksum](https://github.com/gdacoff/KillerMaxCLI/releases/tag/v0.1.0-beta.2) · [CLI runtime checksum](https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.1/SHA256SUMS-CLI-RUNTIME.txt) · Windows 10/11 x64
 
 ---
 ## 📝 About the Project
@@ -110,42 +124,45 @@ The availability of model lists, reasoning levels and usage statistics depends o
 
 ### Option A — Standalone KIL (terminal only)
 
-1. Download [KIL Terminal Setup.exe](https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.1/KillerMaxCLI-0.1.0-beta.1-cli-win-x64-Setup.exe) and run it.
-2. Choose the installation folder. Keep **Add kil to your user PATH** selected (recommended). No Desktop will be installed.
-3. Finish Setup. Close and reopen PowerShell or Command Prompt so Windows loads the updated PATH.
-4. Open your project directory and run:
+1. Open a regular PowerShell terminal. Run the command from [Download](#-download).
+2. Open your project directory and run `kil`. The command installer includes Node.js and does not install Desktop.
+3. In the interactive terminal, enter `/setup` to choose your Lead and Coder.
 
 ```powershell
-kil --version
 kil --help
 kil doctor
 cd "D:\My Project"
 kil
 ```
 
-In the interactive terminal, enter `/setup` to choose your Lead and Coder. Run `kil connect codex` or `kil connect opencode` **from a normal terminal** if you need to connect an installed provider CLI; use the provider’s own sign-in. No password is entered into MAX.
+To install in a custom directory instead of the default per-user location:
 
-If `kil` is not found, reopen your terminal and check `Get-Command kil -All` in PowerShell or `where.exe kil` in CMD. If an older command takes precedence, use the installed executable directly (change the path if you selected another installation folder):
+```powershell
+$env:KILLERMAX_INSTALL_DIR = "D:\KillerMaxCLI-Terminal"
+irm https://raw.githubusercontent.com/gdacoff/KillerMaxCLI/main/install.ps1 | iex
+```
+
+If `kil` is not found, reopen your terminal and check `Get-Command kil -All`. If an older command takes precedence, use the installed executable directly (change the path if you selected another installation folder):
 
 ```powershell
 & "$env:LOCALAPPDATA\Programs\KillerMaxCLI-Terminal\kil.exe" --help
 ```
 
-Setup adds only its own user PATH entry and removes it on uninstall. It does not change any other CLI account or your project files.
-
-### Option B — MAX Desktop + CLI
-
-1. Download [MAX Full Setup.exe](https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.1/KillerMaxCLI-0.1.0-beta.1-win-x64-Setup.exe) and run it.
-2. Choose the installation folder and optional desktop shortcuts.
-3. Open **MAX Desktop** or **MAX Terminal** from Start, then select your project folder. Use the same folder in both interfaces to share the same sessions and settings.
-
-For console access in the full edition, use the Start menu Terminal shortcut or invoke the installed CLI from any project:
+To remove the command-installed CLI:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\KillerMaxCLI\kil.exe" --help
+irm https://raw.githubusercontent.com/gdacoff/KillerMaxCLI/main/uninstall.ps1 | iex
 ```
 
-The full edition does not modify PATH. Use Option A if you want a standalone global `kil` command.
+If you installed into a custom directory, set `KILLERMAX_INSTALL_DIR` to that same directory first. The uninstaller removes only recorded application files and the owned PATH entry. Projects and provider credentials are untouched.
+
+### Option B — MAX Desktop
+
+1. Download [MAX Desktop Setup.exe](https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.2/KillerMaxCLI-0.1.0-beta.2-win-x64-Setup.exe) and run it.
+2. Choose the installation folder and optional desktop shortcuts.
+3. Open **MAX Desktop** from Start, then select your project folder. Use the same folder in both interfaces to share the same sessions and settings.
+
+The full edition includes a Terminal shortcut but does not modify PATH. For the standalone global `kil` command, use Option A.
 
 ### Connect the AI engines (both editions)
 
@@ -178,7 +195,7 @@ These slash commands work in the interactive terminal.
 
 In Desktop, `/teamcheck` opens team diagnostics and offline handoff checks. In a terminal, run `kil.exe doctor` from the installation folder or invoke it by its full path.
 
-The standalone edition includes `kil.exe` and an optional PATH entry. The full edition includes `KillerMax.exe`, `kil.exe`, and `kil-desktop.cmd`. Both editions use the same workspace configuration and session format.
+The standalone edition installs `kil.exe` and adds its own user PATH entry. The full edition includes `KillerMax.exe`, `kil.exe`, and `kil-desktop.cmd`. Both editions use the same workspace configuration and session format.
 
 ## 🛠️ Technology & Testing
 
@@ -190,7 +207,7 @@ MAX is a local development tool, not a sandbox. The connected agents may modify 
 
 The current version is a **Windows x64 public beta**. Provider-specific usage and pricing may be unavailable or estimated, so an estimated budget is not a guarantee of billed cost.
 
-Download either Windows installer and its SHA-256 checksum from the [release page](https://github.com/gdacoff/KillerMaxCLI/releases/tag/v0.1.0-beta.1). This repository provides documentation and the application release; the development source tree is not published here. Third-party components retain their original licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md) and the bundled license files.
+Download the Desktop installer or the CLI runtime and their respective SHA-256 files from the [release page](https://github.com/gdacoff/KillerMaxCLI/releases/tag/v0.1.0-beta.2). This repository provides documentation and the application release; the development source tree is not published here. Third-party components retain their original licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md) and the bundled license files.
 
 ## 💬 Contact
 
