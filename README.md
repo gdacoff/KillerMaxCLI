@@ -13,7 +13,7 @@
 
   <br><br>
   <a href="#-download"><img src="https://img.shields.io/badge/Install-KIL_in_PowerShell-d41843?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Install KIL in PowerShell" /></a>
-  <a href="https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.2/KillerMaxCLI-0.1.0-beta.2-win-x64-Setup.exe"><img src="https://img.shields.io/badge/Download-Desktop_%2B_CLI-701b37?style=for-the-badge&logo=windows&logoColor=white" alt="Download Desktop and CLI" /></a>
+  <a href="https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.2/KillerMaxCLI-0.1.0-beta.2-win-x64-Setup.exe"><img src="https://img.shields.io/badge/Download-MAX_Desktop_Setup-701b37?style=for-the-badge&logo=windows&logoColor=white" alt="Download Desktop Setup" /></a>
 
   <p><a href="#-features">Features</a> · <a href="#-interface-gallery">Gallery</a> · <a href="#-getting-started">Getting started</a> · <a href="#-terminal-commands">Commands</a></p>
 </div>
@@ -161,6 +161,8 @@ If you installed into a custom directory, set `KILLERMAX_INSTALL_DIR` to that sa
 1. Download [MAX Desktop Setup.exe](https://github.com/gdacoff/KillerMaxCLI/releases/download/v0.1.0-beta.2/KillerMaxCLI-0.1.0-beta.2-win-x64-Setup.exe) and run it.
 2. Choose the installation folder and optional desktop shortcuts.
 3. Open **MAX Desktop** from Start, then select your project folder. Use the same folder in both interfaces to share the same sessions and settings.
+
+To switch the Desktop interface to English, open Appearance in the top toolbar (next to 2D/3D Scenes), choose Font & language, then English.
 
 The full edition includes a Terminal shortcut but does not modify PATH. For the standalone global `kil` command, use Option A.
 
